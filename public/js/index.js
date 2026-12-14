@@ -331,9 +331,11 @@ const app = (function () {
         $('.my-file-area').hide();
         if(userData.student_qualification_verify.identity === 1 || userData.student_qualification_verify.identity === 2){
           $('.hk-mo-file-area').show();
-          if(verifier.overseas_office.authority === 1 || verifier.overseas_office.authority === 6){
+          if(verifier.overseas_office.authority === 1 || verifier.overseas_office.authority === 3 || verifier.overseas_office.authority === 6){
             $('.student-area').prop('hidden', false);
-            $('.overseas-area').prop('hidden', false);
+            if(verifier.overseas_office.authority !== 3){
+              $('.overseas-area').prop('hidden', false);
+            }
           }
         } else if(userData.student_personal_data.school_country == '128'
                   && userData.student_qualification_verify.identity === 3
